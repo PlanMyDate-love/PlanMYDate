@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan My Date — Luxury Concierge</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= ROOT ================= */
+
+:root{
+  --bg:#070A12;
+  --gold:#D4AF37;
+  --goldSoft:#f3d889;
+  --glass:rgba(255,255,255,0.05);
+  --muted:#9aa0b3;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{
+  scroll-snap-type:y mandatory;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:radial-gradient(circle at 30% 20%, #111827 0%, #070A12 60%);
+  color:white;
+  overflow-x:hidden;
+}
+
+/* ================= FLOATING PARTICLES ================= */
+
+.particle{
+  position:fixed;
+  width:4px;
+  height:4px;
+  background:var(--gold);
+  border-radius:50%;
+  opacity:0.15;
+  animation:float 25s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);}
+}
+
+/* ================= SECTIONS ================= */
+
+section{
+  height:100vh;
+  scroll-snap-align:start;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:40px;
+  text-align:center;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+  flex-direction:column;
+}
+
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:55px;
+  color:var(--gold);
+  margin-bottom:20px;
+}
+
+.hero p{
+  max-width:600px;
+  color:var(--muted);
+  margin-bottom:30px;
+}
+
+.cta{
+  padding:16px 50px;
+  border-radius:50px;
+  border:1px solid var(--gold);
+  background:transparent;
+  color:var(--gold);
+  cursor:pointer;
+  transition:0.4s;
+}
+
+.cta:hover{
+  background:var(--gold);
+  color:black;
+  box-shadow:0 0 35px rgba(212,175,55,0.6);
+}
+
+/* ================= AUTHORITY ================= */
+
+.authority h2{
+  font-family:'Playfair Display',serif;
+  font-size:50px;
+  background:linear-gradient(90deg,#7f6224,#f7e7b6,#D4AF37,#f7e7b6,#7f6224);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shimmer 6s linear infinite;
+}
+
+.authority p{
+  max-width:600px;
+  color:var(--muted);
+  margin-top:20px;
+}
+
+@keyframes shimmer{
+  0%{background-position:-200% center;}
+  100%{background-position:200% center;}
+}
+
+/* ================= PLANS ================= */
+
+.plan-container{
+  display:flex;
+  flex-direction:column;
+  gap:30px;
+  width:100%;
+  max-width:800px;
+}
+
+.plan{
+  backdrop-filter:blur(25px);
+  background:var(--glass);
+  padding:40px;
+  border-radius:25px;
+  border:1px solid rgba(212,175,55,0.2);
+  transition:0.5s;
+}
+
+.plan:hover{
+  border:1px solid var(--gold);
+  box-shadow:0 20px 80px rgba(212,175,55,0.15);
+}
+
+.plan h2{
+  font-family:'Playfair Display',serif;
+  font-size:35px;
+  margin-bottom:10px;
+}
+
+.most-popular{
+  border:1px solid var(--gold);
+  box-shadow:0 0 40px rgba(212,175,55,0.3);
+  position:relative;
+}
+
+.most-popular::before{
+  content:"MOST POPULAR";
+  position:absolute;
+  top:-15px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--gold);
+  color:black;
+  padding:5px 15px;
+  font-size:12px;
+  border-radius:20px;
+}
+
+.features{
+  list-style:none;
+  margin:20px 0;
+  text-align:left;
+}
+
+.features li{
+  margin:10px 0;
+}
+
+.check{color:var(--gold);}
+.cross{color:#555;}
+
+.price{
+  font-size:24px;
+  margin:15px 0;
+  color:var(--gold);
+}
+
+/* ================= BLIND DATE ================= */
+
+.reveal-card{
+  background:var(--glass);
+  padding:40px;
+  border-radius:25px;
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(212,175,55,0.2);
+  max-width:600px;
+  transition:0.5s;
+}
+
+.reveal-result{
+  margin-top:20px;
+  font-size:20px;
+  color:var(--goldSoft);
+  min-height:40px;
+}
+
+/* ================= COUNTER ================= */
+
+.counter h2{
+  font-family:'Playfair Display',serif;
+  font-size:45px;
+  color:var(--gold);
+}
+
+.number{
+  font-size:60px;
+  color:var(--gold);
+  margin-top:20px;
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+  background:#05070d;
+  padding:60px 20px;
+  text-align:left;
+  height:auto;
+  scroll-snap-align:none;
+}
+
+.footer h3{
+  color:var(--gold);
+  margin-bottom:15px;
+}
+
+.footer p,
+.footer a{
+  color:var(--muted);
+  font-size:14px;
+  text-decoration:none;
+  display:block;
+  margin-bottom:8px;
+}
+
+.footer-bottom{
+  margin-top:30px;
+  border-top:1px solid rgba(255,255,255,0.1);
+  padding-top:20px;
+  text-align:center;
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+  .hero h1{font-size:36px;}
+  .authority h2{font-size:32px;}
+}
+
+</style>
+</head>
+<body>
+<!-- ROLEX STYLE INTRO -->
+<div id="rolexIntro">
+  <div class="rolex-inner">
+    <h1 class="rolex-logo">Plan My Date</h1>
+    <div class="rolex-line"></div>
+  </div>
+</div>
+
+
+<!-- Floating Particles -->
+<div class="particle" style="left:15%;animation-duration:30s;"></div>
+<div class="particle" style="left:40%;animation-duration:22s;"></div>
+<div class="particle" style="left:70%;animation-duration:28s;"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Plan My Date</h1>
+  <p>Private luxury date concierge for unforgettable moments.</p>
+  <button class="cta">Begin Your Story</button>
+</section>
+
+<!-- AUTHORITY -->
+<section class="authority">
+  <div>
+    <h2>5 Curated Dates. Every Week.</h2>
+    <p>
+    Because love should never feel repetitive.  
+    Every week we design five exclusive date concepts tailored to mood, season and energy.
+    </p>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section>
+  <div class="plan-container">
+
+    <div class="plan">
+      <h2>Basic</h2>
+      <ul class="features">
+        <li><span class="check">✔</span> Venue Selection</li>
+        <li><span class="check">✔</span> Reservation Handling</li>
+        <li><span class="check">✔</span> Conversation Starter Guide</li>
+        <li><span class="check">✔</span> Backup Venue Plan</li>
+        <li><span class="cross">✖</span> Luxury Decor</li>
+      </ul>
+      <div class="price">₹1499</div>
+      <button class="cta">Select Basic</button>
+    </div>
+
+    <div class="plan most-popular">
+      <h2>Elite</h2>
+      <ul class="features">
+        <li><span class="check">✔</span> Everything in Basic</li>
+        <li><span class="check">✔</span> Private Decor Setup</li>
+        <li><span class="check">✔</span> Surprise Element</li>
+        <li><span class="check">✔</span> Priority Reservations</li>
+        <li><span class="cross">✖</span> Professional Photography</li>
+      </ul>
+      <div class="price">₹4999</div>
+      <button class="cta">Choose Elite</button>
+    </div>
+
+    <div class="plan">
+      <h2>Premium</h2>
+      <ul class="features">
+        <li><span class="check">✔</span> Everything Included</li>
+        <li><span class="check">✔</span> Luxury Decor</li>
+        <li><span class="check">✔</span> Professional Photography</li>
+        <li><span class="check">✔</span> VIP Planner Assistance</li>
+      </ul>
+      <div class="price">₹14999</div>
+      <button class="cta">Enter Premium</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- BLIND DATE -->
+<section>
+  <div class="reveal-card">
+    <h2 style="color:var(--gold);font-family:'Playfair Display',serif;">Blind Date Reveal</h2>
+    <button class="cta" onclick="revealDate()">Reveal My Mystery Date</button>
+    <div class="reveal-result" id="revealResult"></div>
+  </div>
+</section>
+
+<!-- COUNTER -->
+<section class="counter">
+  <div>
+    <h2>Memories Curated</h2>
+    <div class="number" id="counter">0+</div>
+  </div>
+</section>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+const counterElement = document.getElementById("counter");
+const targetNumber = 250;
+let hasAnimated = false;
+
+function animateCounter() {
+  let start = 0;
+  const duration = 2500;
+  const incrementTime = 15;
+  const steps = duration / incrementTime;
+  const increment = targetNumber / steps;
+
+  const timer = setInterval(() => {
+    start += increment;
+    if (start >= targetNumber) {
+      counterElement.innerText = targetNumber + "+";
+      clearInterval(timer);
+    } else {
+      counterElement.innerText = Math.floor(start) + "+";
+    }
+  }, incrementTime);
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !hasAnimated) {
+      animateCounter();
+      hasAnimated = true;
+    }
+  });
+}, { threshold: 0.6 });
+
+observer.observe(counterElement);
+
+});
+</script>
+<!-- BLIND DATE HYPE FLOATING BADGE -->
+<div class="blind-hype">
+  <div class="hot-tag">HOT</div>
+  <img src="blind-date.png" alt="Blind Date Coming Soon">
+  <div class="hype-text">Blind Dates<br>Coming Soon</div>
+</div>
+
+</body>
+</html>
+<!-- FOOTER -->
+<footer>
+<h4>Plan My Date</h4>
+<p>Luxury Romantic Concierge</p>
+<p><a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a> | <a href="#">Refund Policy</a></p>
+<p>Contact: support@planmydate.com</p>
+<p>© 2026 Plan My Date. All rights reserved.</p>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan My Date | Luxury Romantic Concierge</title>
+
+<style>
+  /* =============================
+   BLIND DATE FLOATING HYPE
+============================= */
+
+.blind-hype{
+  position:fixed;
+  bottom:25px;
+  right:20px;
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, #1a1a1a, #000);
+  border:2px solid rgba(212,175,55,0.5);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+  cursor:pointer;
+  transition:0.4s ease;
+  animation:floatBadge 4s ease-in-out infinite;
+  box-shadow:0 10px 40px rgba(0,0,0,0.6);
+}
+
+.blind-hype:hover{
+  transform:scale(1.08);
+  border-color:#d4af37;
+}
+
+/* Logo inside */
+.blind-hype img{
+  width:150px;
+  height:150px;
+  object-fit:contain;
+  margin-bottom:4px;
+}
+
+/* Text */
+.hype-text{
+  font-size:9px;
+  text-align:top;
+  color:#d4af37;
+  font-weight:500;
+  letter-spacing:0.5px;
+}
+
+/* HOT tag */
+.hot-tag{
+  position:absolute;
+  top:-8px;
+  right:-8px;
+  background:#d4af37;
+  color:#000;
+  font-size:9px;
+  padding:3px 6px;
+  border-radius:20px;
+  font-weight:bold;
+  box-shadow:0 0 10px rgba(212,175,55,0.7);
+}
+
+/* Floating animation */
+@keyframes floatBadge{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-6px);}
+  100%{transform:translateY(0);}
+}
+
+/* Mobile adjust */
+@media(max-width:768px){
+  .blind-hype{
+    width:90px;
+    height:90px;
+  }
+  .blind-hype img{
+    width:40px;
+    height:40px;
+  }
+}
+
+/* =============================
+   ROLEX CINEMATIC INTRO
+============================= */
+
+#rolexIntro{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:99999;
+  animation:rolexFadeOut 1.5s ease forwards;
+  animation-delay:4.5s;
+}
+
+.rolex-inner{
+  text-align:center;
+}
+
+.rolex-logo{
+  font-family:'Playfair Display',serif;
+  font-size:60px;
+  letter-spacing:4px;
+  opacity:0;
+  background:linear-gradient(
+    110deg,
+    #4e3c10 0%,
+    #d4af37 30%,
+    #f6e27a 50%,
+    #d4af37 70%,
+    #4e3c10 100%
+  );
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:
+    rolexFadeIn 2s ease forwards,
+    rolexShine 3.5s linear 1.2s 1;
+}
+
+.rolex-line{
+  width:0;
+  height:1px;
+  margin:30px auto 0;
+  background:linear-gradient(to right, transparent, #d4af37, transparent);
+  animation:rolexLine 2.5s ease 1.5s forwards;
+}
+
+/* Animations */
+
+@keyframes rolexFadeIn{
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes rolexShine{
+  0%{background-position:-200% center;}
+  100%{background-position:200% center;}
+}
+
+@keyframes rolexLine{
+  from{width:0;}
+  to{width:220px;}
+}
+
+@keyframes rolexFadeOut{
+  to{
+    opacity:0;
+    visibility:hidden;
+  }
+}
+
+/* =============================
+   GLOBAL RESET
+============================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  background:#000;
+  color:#fff;
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+}
+
+/* =============================
+   GOLD VARIABLES
+============================= */
+:root{
+  --gold:#d4af37;
+  --darkgold:#8c6b1f;
+  --softgold:#f6e27a;
+}
+
+/* =============================
+   FLOATING GOLD PARTICLES
+============================= */
+.particles{
+  position:fixed;
+  width:100%;
+  height:100%;
+  top:0;
+  left:0;
+  z-index:-1;
+  overflow:hidden;
+}
+
+.particles span{
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:var(--gold);
+  border-radius:50%;
+  animation:float 12s linear infinite;
+  opacity:.4;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh) scale(0);}
+  to{transform:translateY(-10vh) scale(1);}
+}
+
+/* =============================
+   HERO SECTION
+============================= */
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  background:radial-gradient(circle at center, #111 0%, #000 70%);
+}
+
+.logo{
+  font-size:42px;
+  font-weight:700;
+  color:var(--gold);
+  letter-spacing:3px;
+  margin-bottom:20px;
+}
+
+.hero h1{
+  font-size:34px;
+  margin-bottom:15px;
+  background:linear-gradient(90deg,var(--gold),#fff,var(--gold));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shine 4s infinite linear;
+}
+
+@keyframes shine{
+  0%{background-position:-200px;}
+  100%{background-position:200px;}
+}
+
+.hero p{
+  max-width:500px;
+  margin-bottom:30px;
+  opacity:.8;
+}
+
+.cta{
+  padding:14px 30px;
+  background:var(--gold);
+  color:#000;
+  border:none;
+  font-weight:bold;
+  border-radius:30px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.cta:hover{
+  box-shadow:0 0 20px var(--gold);
+  transform:scale(1.05);
+}
+
+/* =============================
+   5 DATES SECTION
+============================= */
+.dates{
+  min-height:100vh;
+  padding:60px 20px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.dates h2{
+  font-size:30px;
+  margin-bottom:15px;
+  color:var(--gold);
+}
+
+.dates p{
+  max-width:600px;
+  margin:auto;
+  opacity:.8;
+}
+
+/* =============================
+   PLANS SECTION (SCROLL SNAP)
+============================= */
+.plans-wrapper{
+  height:100vh;
+  overflow-y:auto;
+  scroll-snap-type:y mandatory;
+}
+
+.plan{
+  min-height:100vh;
+  scroll-snap-align:start;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:40px 20px;
+  text-align:center;
+}
+
+.plan-card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(212,175,55,.4);
+  border-radius:20px;
+  padding:30px;
+  width:100%;
+  max-width:400px;
+  backdrop-filter:blur(10px);
+  transition:.4s;
+}
+
+.plan-card:hover{
+  box-shadow:0 0 40px rgba(212,175,55,.4);
+}
+
+.plan h3{
+  font-size:26px;
+  color:var(--gold);
+  margin-bottom:10px;
+}
+
+.price{
+  font-size:32px;
+  margin:15px 0;
+}
+
+.features{
+  text-align:left;
+  margin:20px 0;
+}
+
+.features li{
+  list-style:none;
+  margin:10px 0;
+}
+
+.check{
+  color:var(--gold);
+}
+
+.cross{
+  color:#555;
+}
+
+.popular{
+  border:2px solid var(--gold);
+  transform:scale(1.05);
+}
+
+/* =============================
+   BLIND DATE REVEAL
+============================= */
+.blind{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:40px 20px;
+}
+
+.reveal-card{
+  margin-top:20px;
+  padding:30px;
+  border-radius:20px;
+  border:1px solid var(--gold);
+  width:100%;
+  max-width:400px;
+  display:none;
+  animation:fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(.8);}
+  to{opacity:1;transform:scale(1);}
+}
+
+/* =============================
+   FOOTER
+============================= */
+footer{
+  padding:40px 20px;
+  background:#111;
+  text-align:center;
+}
+
+footer h4{
+  color:var(--gold);
+  margin-bottom:10px;
+}
+
+footer p{
+  opacity:.7;
+  font-size:14px;
+  margin:5px 0;
+}
+
+footer a{
+  color:var(--gold);
+  text-decoration:none;
+}
+
+/* =============================
+   RESPONSIVE
+============================= */
+@media(min-width:768px){
+  .hero h1{font-size:50px;}
+}
+
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
